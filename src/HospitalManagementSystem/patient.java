@@ -68,6 +68,12 @@ public class patient {
         try{
             PreparedStatement preparedStatement = connection.prepareStatement(query);
             preparedStatement.setInt(1,id);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            if (resultSet.next()){
+                return true;
+            }else{
+                return false;
+            }
         }catch(SQLException e){
             e.printStackTrace();
         }
