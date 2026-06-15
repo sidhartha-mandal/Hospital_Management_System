@@ -55,7 +55,7 @@ public class patient {
                 String name = resultSet.getString("name");
                 int age = resultSet.getInt("age");
                 String gender = resultSet.getString("gender");
-                System.out.printf("|%-12s|%-22s|%-8s|%-10s|");
+                System.out.printf("|%-12s|%-22s|%-8s|%-10s|\n",id,name,age,gender);
                 System.out.println("+------------+----------------------+--------+----------+");
 
             }
@@ -74,8 +74,9 @@ public class patient {
             }else{
                 return false;
             }
-        }catch(SQLException e){
+        }catch(SQLException e) {
             e.printStackTrace();
         }
+        return false;
     }
 }
