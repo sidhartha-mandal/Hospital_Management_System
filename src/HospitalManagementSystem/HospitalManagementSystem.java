@@ -82,11 +82,12 @@ public class HospitalManagementSystem {
         String appointmentDate = sc.next();
         if(patient.getPatientById(patientId) && doctor.getDoctorsById(doctorId) ){
             if (checkDoctorAvailability(doctorId,appointmentDate,connection)){
-                String appointmentquery = "INSERT INTO appointments(patientId,doctorId,appointmentDate) VALUES (? ,? ,? )";
+                String appointmentquery = "INSERT INTO appointments(patient_Id,doctor_Id,appointment_date) VALUES (? ,? ,? )";
                 try{
                     PreparedStatement preparedStatement = connection.prepareStatement(appointmentquery);
-                    preparedStatement.setInt(1,patientId);
-                    preparedStatement.setInt(2,doctorId);
+
+                    preparedStatement.setInt(1,doctorId);
+                    preparedStatement.setInt(2,patientId);
                     preparedStatement.setString(3,appointmentDate);
 
                     int rowsaffected = preparedStatement.executeUpdate();

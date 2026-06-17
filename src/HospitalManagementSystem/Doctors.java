@@ -38,7 +38,7 @@ public class Doctors {
         }
     }
     public boolean getDoctorsById(int id){
-        String query = "select * form doctors WHERE id = ?";
+        String query = "SELECT * FROM doctors WHERE id = ?";
         try{
             PreparedStatement preparedStatement = connection.prepareStatement(query);
             preparedStatement.setInt(1,id);
